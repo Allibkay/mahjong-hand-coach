@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahjong Hand Coach (Hong Kong rules)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%80%84%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Mahjong Hand Coach</h1>
+    <p class="sub">Snap your Hong Kong mahjong hand and see which winning hands to aim for.</p>
+  </header>
+
+  <main>
+    <section class="card" id="settings">
+      <h2><span class="step">1</span> Game settings</h2>
+      <label class="field">
+        <span>Points minimum for Mahjong</span>
+        <input type="number" id="minPoints" min="0" max="20" value="3" inputmode="numeric">
+      </label>
+      <div class="field">
+        <span>Round wind</span>
+        <div class="seg" id="roundWind" role="radiogroup" aria-label="Round wind"></div>
+      </div>
+      <div class="field">
+        <span>Your seat wind</span>
+        <div class="seg" id="seatWind" role="radiogroup" aria-label="Seat wind"></div>
+      </div>
+    </section>
+
+    <section class="card" id="photo">
+      <h2><span class="step">2</span> Photo of your hand</h2>
+      <p class="hint">Lay your tiles in a row, faces up, in good light. Put revealed sets and flowers a little apart.</p>
+      <div class="photo-row">
+        <label class="btn primary" for="fileInput">Take or choose photo</label>
+        <input type="file" id="fileInput" accept="image/*" capture="environment" hidden>
+        <button class="btn" id="manualBtn" type="button">Enter tiles by hand</button>
+      </div>
+      <img id="preview" alt="Your hand" hidden>
+      <p id="photoStatus" class="status" role="status"></p>
+    </section>
+
+    <section class="card" id="tilesCard" hidden>
+      <h2><span class="step">3</span> Check your tiles</h2>
+      <p class="hint">Tap a tile to remove it. Use the picker below to add any that are missing.</p>
+
+      <h3>In your hand <span id="handCount" class="count"></span></h3>
+      <div class="tile-row" id="handTiles"></div>
+
+      <h3>Revealed sets</h3>
+      <div class="tile-row sets" id="exposedTiles"></div>
+
+      <h3>Flowers</h3>
+      <div class="tile-row" id="flowerTiles"></div>
+
+      <div class="picker">
+        <div class="seg small" id="pickMode" role="radiogroup" aria-label="What to add">
+        </div>
+        <div class="palette" id="palette"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="sortBtn" type="button">Sort</button>
+        <button class="btn" id="clearBtn" type="button">Clear all</button>
+        <button class="btn primary" id="analyzeBtn" type="button">Get advice</button>
+      </div>
+    </section>
+
+    <section class="card" id="resultsCard" hidden>
+      <h2><span class="step">4</span> Hands to go for</h2>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Scoring follows the HK Mahjong Guide (2nd edition): base scoring p.10, special hands p.11-12.
+      "Points" assume you win on a discard with no extras. "Up to" adds self draw and concealed hand where possible.</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

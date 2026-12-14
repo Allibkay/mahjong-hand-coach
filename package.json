@@ -1,0 +1,10 @@
+{
+  "name": "mahjong-hand-coach",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Photo-based Hong Kong mahjong hand advisor",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
