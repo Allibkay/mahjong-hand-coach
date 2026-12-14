@@ -2,7 +2,7 @@
 // Needs the ANTHROPIC_API_KEY environment variable set in Netlify.
 // An Edge Function is used (not a regular Function) because vision calls can
 // take longer than the 10 second limit of synchronous Netlify Functions.
-import Anthropic from 'npm:@anthropic-ai/sdk@1.20.0';
+import Anthropic from '@anthropic-ai/sdk';
 
 const TILE_CODES = [
   ...['m', 'p', 's'].flatMap((s) => [1, 2, 3, 4, 5, 6, 7, 8, 9].map((r) => `${r}${s}`)),

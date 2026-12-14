@@ -6,5 +6,8 @@
   "description": "Photo-based Hong Kong mahjong hand advisor",
   "scripts": {
     "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0"
   }
 }
