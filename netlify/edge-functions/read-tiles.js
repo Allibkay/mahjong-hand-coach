@@ -53,7 +53,7 @@ export default async (request) => {
   if (request.method !== 'POST') return json({ error: 'Use POST' }, 405);
   const apiKey = Netlify.env.get('ANTHROPIC_API_KEY');
   if (!apiKey) {
-    return json({ error: 'Photo reading is not set up yet (ANTHROPIC_API_KEY is missing). You can still enter your tiles by hand.' }, 503);
+    return json({ error: 'Photo reading is not set up yet (ANTHROPIC_API_KEY is missing).' }, 503);
   }
   let body;
   try {
@@ -86,7 +86,7 @@ export default async (request) => {
       ],
     });
     if (response.stop_reason === 'refusal') {
-      return json({ error: 'The photo could not be read. Please enter your tiles by hand.' }, 422);
+      return json({ error: 'The photo could not be read.' }, 422);
     }
     const text = response.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
     const parsed = JSON.parse(text);
@@ -94,10 +94,13 @@ export default async (request) => {
   } catch (err) {
     if (err instanceof Anthropic.APIError) {
       console.error('Anthropic API error', err.status, err.message);
-      return json({ error: `Photo reading failed (${err.status ?? 'network'}). You can enter tiles by hand.` }, 502);
+      const reason = err.status === 401 ? 'the API key was rejected'
+        : err.status === 429 ? 'too many requests, try again in a minute'
+        : err.status ?? 'network';
+      return json({ error: `Photo reading failed (${reason}).` }, 502);
     }
     console.error(err);
-    return json({ error: 'Photo reading failed. You can enter tiles by hand.' }, 500);
+    return json({ error: 'Photo reading failed.' }, 500);
   }
 };
 
