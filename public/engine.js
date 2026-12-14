@@ -77,7 +77,7 @@ function suitItems(tiles, { allowPure = true } = {}) {
 function howWonItems(win, { allowConcealed = true } = {}) {
   const items = [];
   if (win.selfDraw) items.push({ label: 'Self draw', pts: 1 });
-  if (win.concealed && allowConcealed) items.push({ label: 'Concealed hand', pts: 1 });
+  if (win.concealed && allowConcealed) items.push({ label: 'Concealed hand (no claimed sets; still counts if you win on a discard)', pts: 1 });
   return items;
 }
 
